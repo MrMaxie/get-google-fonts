@@ -1,6 +1,12 @@
 #!/usr/bin/env node
+const assert = require('assert')
 const Q = require('q')
 const ggf = require('./main.js')
+assert.strictEqual(
+	ggf.constructUrl({ Roboto: [400, '700italic', '300i', '500ital'] }),
+	ggf.constructUrl({ Roboto: [400, '700i', '300i'] })
+)
+
 const DEFAULT_GGF = new ggf({
 	verbose: true,
 	simulate: false,
