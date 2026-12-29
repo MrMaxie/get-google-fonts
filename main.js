@@ -385,7 +385,7 @@ module.exports = class GetGoogleFonts {
 						.replace(/\s+/g, '+')
 						.replace(/[^a-z0-9+-_]/gi,''),
 					arrayFrom(weights,',')
-						.map(weight => String(weight).trim())
+						.map(weight => String(weight).trim().replace(/^(\d{3})italic$/, '$1i'))
 						.filter(weight => /^\d{3}i?$/.test(weight))
 				]
 			)
